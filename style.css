@@ -1,0 +1,472 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+:root {
+  /* Modern Neutral (Slate Tones) */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --neutral-900: #0f172a;
+  --neutral-950: #020617;
+
+  /* Modern Amber (Warm Glow) */
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --amber-900: #78350f;
+  --amber-950: #451a03;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.wrapper {
+  width: 120rem;
+  margin: 0 auto;
+}
+
+header {
+  padding: 1rem 2rem;
+  /* position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%; */
+
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* z-index: 999; */
+  transition: all 0.3s ease;
+}
+
+header .header-box {
+  display: flex;
+  align-items: center;
+  /* justify-content: space-between; */
+  gap: 6rem;
+}
+
+header img {
+  height: 8rem;
+  width: 8rem;
+  object-fit: contain;
+}
+
+header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+
+  li {
+    cursor: pointer;
+  }
+
+  a {
+    font-size: 1.6rem;
+    color: var(--neutral-800);
+  }
+}
+
+.shape-effect {
+  display: inline-block;
+  height: 50rem;
+  width: 50rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  opacity: 20%;
+  pointer-events: none;
+}
+
+.shape-effect-2 {
+  display: inline-block;
+  position: absolute;
+  height: 50rem;
+  width: 50rem;
+  top: 0;
+  right: 0;
+  scale: -1 1;
+  opacity: 15%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 0.5fr;
+  gap: 3rem;
+  height: 100vh;
+}
+
+.hero-section img {
+  height: 50rem;
+  width: 50rem;
+  object-fit: cover;
+}
+
+.hero-section .title {
+  font-size: 8.5rem;
+  font-family: "Playfair", sans-serif;
+  line-height: 1;
+  color: var(--neutral-900);
+  margin-bottom: 2rem;
+  color: var(--neutral-900);
+}
+
+.title .number-pop-color {
+  font-size: 12rem;
+  position: relative;
+  margin-left: 0.2rem;
+  margin-bottom: 2rem;
+  line-height: 1rem;
+}
+
+.sub-title-box {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  margin-bottom: 2rem;
+}
+
+.sub-title-box .since-text {
+  color: var(--neutral-600);
+  font-size: 1.4rem;
+}
+
+.parallelogram {
+  background: #f1c40f;
+  padding: 10px 25px;
+  transform: skew(-15deg); /* Softer slant */
+  box-shadow: 4px 4px 0px rgba(243, 156, 18, 0.2);
+}
+
+.parallelogram span {
+  display: inline-block;
+  transform: skew(15deg); /* Reverse the skew */
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-info .description {
+  font-size: 1.4rem;
+  width: 90%;
+  color: var(--neutral-600);
+  line-height: 1.8;
+}
+
+.hero-info button {
+  padding: 1.6rem 3.2rem;
+  margin-top: 1rem;
+  background: var(--neutral-900);
+  /* border-radius: 3rem; */
+  border: none;
+  color: var(--neutral-100);
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: "Poppins", sans-serif;
+}
+
+.fade-in,
+.number-pop,
+.number-pop-color,
+.slide-in,
+.fade-in-late {
+  opacity: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* 2. Keyframes (Looping Versions) */
+
+/* Fade In + Fade Out */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+/* Pop + Bounce + Fade Out */
+@keyframes popAndBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  25% {
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Slide In + Fade Out */
+@keyframes slideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px) skew(-15deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(0) skew(-15deg);
+  }
+  85% {
+    opacity: 1;
+    transform: translateX(0) skew(-15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50px) skew(-15deg);
+  }
+}
+
+/* 3. Animation Assignments */
+/* Total loop time = 5 seconds */
+
+.fade-in {
+  animation: fadeInUp 5s ease-out infinite;
+  animation-delay: 0.2s;
+}
+
+.number-pop {
+  animation: popAndBounce 5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+  animation-delay: 0.5s;
+}
+
+.number-pop-color {
+  color: #f39c12;
+  font-size: 5.5rem;
+  animation: popAndBounce 5s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+  animation-delay: 0.7s;
+}
+
+.slide-in {
+  animation: slideFromLeft 5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  animation-delay: 1s;
+}
+
+.fade-in-late {
+  animation: fadeInUp 5s ease-out infinite;
+  animation-delay: 1.3s;
+}
+
+@keyframes floating {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.hero-section img {
+  animation: floating 4s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* VALUES SECTION */
+
+.values-section {
+  padding-bottom: 10rem;
+}
+
+.values-section .values-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.values-container div {
+  background: #222;
+  padding: 1rem;
+  height: 10rem;
+  width: 30rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--amber-300);
+  font-size: 3rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-top-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  box-shadow: 5px 5px var(--amber-400);
+  transition: 0.2s ease-in-out;
+}
+
+.values-container div:hover {
+  transform: translateY(-1rem);
+  box-shadow: none;
+}
+
+/* ABOUT SECTION */
+
+.about-section {
+  padding-bottom: 5rem;
+}
+
+.about-section .title {
+  text-align: center;
+  font-size: 5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: fit-content;
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+  border-bottom: 5px solid var(--amber-500);
+}
+
+.about-us-container {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  background: var(--amber-100);
+  margin-top: 3rem;
+  border: 5px dashed #451a033d;
+  /* margin: 0.5rem; */
+}
+
+.about-us-container .content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  border-radius: 0.5rem;
+  gap: 2rem;
+}
+
+@keyframes film-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    filter: sepia(0.8) brightness(0.8) contrast(1.2);
+  }
+  10% {
+    opacity: 0.98;
+    filter: sepia(0.8) brightness(0.95) contrast(1.1);
+  }
+  23% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.97;
+    filter: sepia(0.8) brightness(0.85) contrast(1.3);
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.99;
+    filter: sepia(0.8) brightness(0.92) contrast(1.2);
+  }
+  90% {
+    opacity: 1;
+  }
+}
+
+.about-us-container > div img {
+  object-fit: cover;
+  width: 100%;
+  padding: 1rem;
+  filter: sepia(0.8) contrast(1.2) brightness(0.9);
+
+  border: 10px solid #f2efdc; /* Off-white/cream bone color */
+  box-shadow:
+    inset 0 0 50px rgba(0, 0, 0, 0.5),
+    0 5px 15px rgba(0, 0, 0, 0.3); /* Outer drop shadow */
+
+  border-radius: 2px;
+
+  /* Ensure the image fits nicely */
+  display: block;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  isolation: isolate;
+  animation: film-flicker 3s infinite;
+}
+
+.about-us-container .info {
+  padding: 1rem;
+
+  h3 {
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    color: var(--amber-800);
+  }
+
+  p {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: var(--neutral-700);
+    text-align: justify;
+  }
+
+  ul {
+    list-style-type: disc;
+    font-size: 1.55rem;
+    padding-left: 2rem;
+    color: var(--neutral-800);
+    line-height: 1.9;
+    text-align: justify;
+  }
+}
